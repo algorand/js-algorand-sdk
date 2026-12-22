@@ -3401,4 +3401,30 @@ describe('encoding', () => {
       assert.deepStrictEqual(roundTripDecoded, expectedStateDelta);
     });
   });
+
+  describe('hexToBytes', () => {
+    it('should pad odd-length hex strings in non-Node environments', () => {
+      const origVersions = process.versions;
+      Object.defineProperty(process, 'versions', {
+        value: {},
+        configurable: true,
+      });
+      try {
+        assert.deepStrictEqual(algosdk.hexToBytes('f'), new Uint8Array([0x0f]));
+        assert.deepStrictEqual(
+          algosdk.hexToBytes('abc'),
+          new Uint8Array([0x0a, 0xbc])
+        );
+        assert.deepStrictEqual(
+          algosdk.hexToBytes('01ff'),
+          new Uint8Array([0x01, 0xff])
+        );
+      } finally {
+        Object.defineProperty(process, 'versions', {
+          value: origVersions,
+          configurable: true,
+        });
+      }
+    });
+  });
 });

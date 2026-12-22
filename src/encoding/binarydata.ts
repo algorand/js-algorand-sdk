@@ -70,7 +70,7 @@ export function hexToBytes(hexString: string): Uint8Array {
   }
   let hex = hexString;
   if (hexString.length % 2 !== 0) {
-    hex = hexString.padStart(1, '0');
+    hex = hexString.padStart(hexString.length + 1, '0');
   }
   const byteArray = new Uint8Array(hex.length / 2);
   for (let i = 0; i < hex.length / 2; i++) {
